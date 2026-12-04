@@ -29,7 +29,7 @@ disclosure date, is served to every repository in the organization from
 
 Teams running the Cosmos Stack in production can sign up for private security
 notifications by filling out
-[this form](https://forms.gle/7scaqTEmxXzXbpfR6).
+[this form](https://forms.gle/zAdhVN7WTw7Vn2GJ6).
 
 Signing up is the first step, not access itself. Receiving fixes before they are
 public additionally requires completing KYC, which is arranged by email with
