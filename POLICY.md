@@ -11,7 +11,7 @@ This policy defines how Cosmos Labs manages maintenance and support for the core
 
 This release process aims to provide clarity and predictability to both developers using the Stack and the Cosmos Labs engineering team. Developers should know exactly which software combinations are supported and should be used in production. At the same time, the Cosmos Labs team can coordinate fixes, security patches, and upgrades across a smaller set of well-defined release families, allowing for faster response times and more predictable maintenance.
 
-To achieve this, we are introducing the concept of **Release Families**, curated sets of component versions of the Stack. Each family is fully tested for compatibility, stability, and long-term support. Maintenance and bug fixes are provided only for active families.
+To achieve this, we are introducing the concept of **Release Families**, curated sets of component versions of the Stack. Each family is fully tested for compatibility, stability, and long-term support. Maintenance and bug fixes are provided for the one Active family, and a retired family receives six months of security patches.
 
 ---
 
@@ -30,10 +30,10 @@ This file intentionally does not duplicate lifecycle timelines to avoid policy d
 
 ## What Is Supported
 
-- **Bug Fixes:** Critical security and stability issues are patched for all active families.
+- **Bug Fixes:** Critical security and stability issues are patched in the Active family. Security issues are also patched for six months in a retired family or a replaced version.
 - **Compatibility:** All components within a family are guaranteed to work together.
 - **Lifecycle and Retirement:** Maintained on the canonical Release Families page in Cosmos docs.
-- **Upgradability:** We guarantee an upgrade path from one release family to the next adjacent family in the form of clear guides, compatibility guarantees, and tooling for assistance.
+- **Upgradability:** We guarantee an upgrade path from a retired family to the Active family in the form of clear guides, compatibility guarantees, and tooling for assistance.
 
 ---
 
