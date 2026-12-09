@@ -15,7 +15,7 @@ LF Decentralized Trust maintains the IBC components, and this policy does not co
 
 ## Supported Set
 
-The **supported set** is one version of each component, tested together for compatibility and released together when a new version of one requires new versions of the others. Every version in the supported set is compatible with every other version in it, and every version in it receives bug fixes, new features and security patches.
+The **supported set** is one version of each component, tested together for compatibility and released together when a new version of one requires new versions of the others. Every version in the supported set is compatible with every other version in it, and every version in it receives bug fixes, new features and security patches. Each component ships patch releases on its own schedule.
 
 The canonical list of supported and retiring versions, with their end-of-life dates, is maintained in Cosmos docs:
 
