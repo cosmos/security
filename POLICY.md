@@ -28,7 +28,7 @@ This file intentionally does not duplicate version lists or dates to avoid polic
 
 ## Graduations and Retirement
 
-- **Graduation:** a new version replaces the current version of a component only for an API-breaking change. When a new version requires matching versions of the components built on it, they release and graduate on the same day.
+- **Graduation:** a new version replaces the current version of a component only for an API-breaking change. When a new version requires matching versions of the components built on it, they release and graduate on the same day. A Cosmos SDK or CometBFT version does not graduate until a compatible ibc-go release exists.
 - **Retiring versions:** the version a graduation replaces receives security patches only, with no bug fixes or new features, for three months, and then reaches end of life.
 - **No minimum spacing:** graduations are not spaced a minimum time apart, so more than one version of a component can be retiring at once.
 - **Notice:** each end-of-life date is published on the supported versions page on the day of the graduation, at least three months ahead, except when a security fix requires an immediate upgrade.
