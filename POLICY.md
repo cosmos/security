@@ -5,7 +5,7 @@
 This policy defines how Cosmos Labs maintains and supports the core Cosmos Stack components:
 
 - **CometBFT**
-- **Cosmos SDK**, including Enterprise Groups and Enterprise PoA
+- **Cosmos SDK**, including Enterprise Groups, Enterprise PoA and the other Go modules in the Cosmos SDK repository
 - **Cosmos EVM**
 - **CosmWasm (wasmd)**
 
