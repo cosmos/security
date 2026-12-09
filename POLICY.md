@@ -2,51 +2,53 @@
 
 ## Overview
 
-This policy defines how Cosmos Labs manages maintenance and support for the core Cosmos Stack components:
+This policy defines how Cosmos Labs maintains and supports the core Cosmos Stack components:
 
 - **CometBFT**
-- **Cosmos SDK**
+- **Cosmos SDK**, including Enterprise Groups, Enterprise PoA and the other Go modules in the Cosmos SDK repository
 - **Cosmos EVM**
-- **Inter-Blockchain Communication Protocol (IBC)**
+- **CosmWasm (wasmd)**
 
-This release process aims to provide clarity and predictability to both developers using the Stack and the Cosmos Labs engineering team. Developers should know exactly which software combinations are supported and should be used in production. At the same time, the Cosmos Labs team can coordinate fixes, security patches, and upgrades across a smaller set of well-defined release families, allowing for faster response times and more predictable maintenance.
-
-To achieve this, we are introducing the concept of **Release Families**, curated sets of component versions of the Stack. Each family is fully tested for compatibility, stability, and long-term support. Maintenance and bug fixes are provided only for active families.
+LF Decentralized Trust maintains the IBC components, and this policy does not cover them. IBC vulnerabilities are still reported through the [Cosmos bug bounty program](https://immunefi.com/bug-bounty/cosmos/information/).
 
 ---
 
-## Release Families
+## Supported Set
 
-A **Release Family** is defined as a specific combination of component versions.
+The **supported set** is one version of each component, tested together for compatibility and released together when a new version of one requires new versions of the others. Every version in the supported set is compatible with every other version in it, and every version in it receives bug fixes, new features and security patches. Each component ships patch releases on its own schedule.
 
-The canonical source of truth for release family lifecycle, active support windows, and retirement policy is maintained in Cosmos docs:
+The canonical list of supported and retiring versions, with their end-of-life dates, is maintained in Cosmos docs:
 
 - [https://docs.cosmos.network/sdk/latest/release-family](https://docs.cosmos.network/sdk/latest/release-family)
 - [https://github.com/cosmos/docs/blob/main/sdk/latest/release-family.mdx](https://github.com/cosmos/docs/blob/main/sdk/latest/release-family.mdx)
 
-This file intentionally does not duplicate lifecycle timelines to avoid policy drift across multiple sources.
+This file intentionally does not duplicate version lists or dates to avoid policy drift across multiple sources.
 
 ---
 
-## What Is Supported
+## Graduations and Retirement
 
-- **Bug Fixes:** Critical security and stability issues are patched for all active families.
-- **Compatibility:** All components within a family are guaranteed to work together.
-- **Lifecycle and Retirement:** Maintained on the canonical Release Families page in Cosmos docs.
-- **Upgradability:** We guarantee an upgrade path from one release family to the next adjacent family in the form of clear guides, compatibility guarantees, and tooling for assistance.
+- **Graduation:** a new version replaces the current version of a component only for an API-breaking change. When a new version requires matching versions of the components built on it, they release and graduate on the same day. A Cosmos SDK or CometBFT version does not graduate until a compatible ibc-go release exists.
+- **Retiring versions:** the version a graduation replaces receives security patches only, with no bug fixes or new features, for three months, and then reaches end of life.
+- **No minimum spacing:** graduations are not spaced a minimum time apart, so more than one version of a component can be retiring at once.
+- **Notice:** each end-of-life date is published on the supported versions page on the day of the graduation, at least three months ahead, except when a security fix requires an immediate upgrade.
 
 ---
 
-## Security Fix Process
+## Security Fixes
 
-Please read our [security policy](https://github.com/cosmos/.github/blob/main/SECURITY.md) for a detailed breakdown of how bugs and vulnerabilities are to be handled for the Cosmos Stack.
+Security fixes take priority over every other rule in this policy. They ship as patch releases of the versions already in the supported set, even when a fix breaks the state machine or requires an API-breaking change, and we document any such break in the advisory. Retiring versions receive patches of every severity in the monthly security release.
+
+Please read our [security policy](https://github.com/cosmos/.github/blob/main/SECURITY.md) for how vulnerabilities are reported, fixed and disclosed for the Cosmos Stack.
 
 ---
 
 ## End of Life (EOL) Notices
 
-Current and historical EOL notices for release families are maintained on the canonical Release Families page in Cosmos docs:
+Current and historical EOL notices are maintained on the supported versions page in Cosmos docs:
 
 - [https://docs.cosmos.network/sdk/latest/release-family](https://docs.cosmos.network/sdk/latest/release-family)
 
-CometBFT v1.x is not supported. That release line was retracted and is not part of any supported release family.
+Release families end on December 18, 2026. Versions from the 2025.1 release family receive security patches until March 18, 2027.
+
+CometBFT v1.x is not supported. That release line was retracted and is not part of the supported set.
