@@ -41,7 +41,7 @@ public additionally requires completing KYC, which is arranged by email with
 | --- | --- |
 | Vulnerability disclosure and bug bounty | [cosmos/.github/SECURITY.md](https://github.com/cosmos/.github/blob/main/SECURITY.md) |
 | Severity classification | [resources/CLASSIFICATION_MATRIX.md](./resources/CLASSIFICATION_MATRIX.md) |
-| Release families, support windows, retirement | [docs.cosmos.network](https://docs.cosmos.network/sdk/latest/release-family) |
+| Supported versions, support windows, end of life | [docs.cosmos.network](https://docs.cosmos.network/sdk/latest/release-family) |
 | Release and maintenance | [POLICY.md](./POLICY.md) |
 | Code of Conduct | [cosmos/.github/CODE_OF_CONDUCT.md](https://github.com/cosmos/.github/blob/main/CODE_OF_CONDUCT.md) |
 | Contributing | [cosmos/.github/CONTRIBUTING.md](https://github.com/cosmos/.github/blob/main/CONTRIBUTING.md) |
