@@ -37,7 +37,7 @@ This file intentionally does not duplicate version lists or dates to avoid polic
 
 ## Security Fixes
 
-Security fixes take priority over every other rule in this policy. They ship as patch releases of the versions already in the supported set, even when a fix breaks the state machine or requires an API-breaking change, and we document any such break in the advisory. Retiring versions receive patches of every severity in the monthly security release.
+Security fixes take priority over every other rule in this policy. They ship as patch releases of the versions already in the supported set, even when a fix breaks the state machine or requires an API-breaking change, and we document any such break in the advisory. Retiring versions receive security patches in the monthly security release, and we decide case by case whether to fix an actively exploited vulnerability in a retiring version out of band.
 
 Please read our [security policy](https://github.com/cosmos/.github/blob/main/SECURITY.md) for how vulnerabilities are reported, fixed and disclosed for the Cosmos Stack.
 
