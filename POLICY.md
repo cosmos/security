@@ -49,6 +49,6 @@ Current and historical EOL notices are maintained on the supported versions page
 
 - [https://docs.cosmos.network/sdk/latest/release-family](https://docs.cosmos.network/sdk/latest/release-family)
 
-Release families end on December 18, 2026. Versions from the 2025.1 release family receive security patches until March 18, 2027.
+The supported set policy takes full effect with the post-quantum release set. Versions from the 2025.1 release family receive security patches until three months after that set ships.
 
 CometBFT v1.x is not supported. That release line was retracted and is not part of the supported set.
