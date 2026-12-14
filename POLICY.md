@@ -9,7 +9,7 @@ This policy defines how Cosmos Labs maintains and supports the core Cosmos Stack
 - **Cosmos EVM**
 - **CosmWasm (wasmd)**
 
-LF Decentralized Trust maintains the IBC components, and this policy does not cover them. IBC vulnerabilities are still reported through the [Cosmos bug bounty program](https://immunefi.com/bug-bounty/cosmos/information/).
+The IBC components are maintained under LF Decentralized Trust, with Cosmos Labs engineers among the maintainers, and this policy does not cover them. IBC vulnerabilities are still reported through the [Cosmos bug bounty program](https://immunefi.com/bug-bounty/cosmos/information/).
 
 ---
 
