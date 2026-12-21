@@ -33,8 +33,8 @@ Successful verification includes output similar to the following, with the signa
 ```text
 gpg: Signature made <signature date and time>
 gpg:                using EDDSA key E6259F169C7B913DBB75DE025395305D29B88B32
-gpg: Good signature from "Cosmos-Release <nodes@cosmoslabs.io>" [ultimate]
-gpg:                 aka "Cosmos-Release <nodes@cosmoslabs.kr>" [ultimate]
+gpg: Good signature from "Cosmos-Release <nodes@cosmoslabs.io>" [<trust label>]
+gpg:                 aka "Cosmos-Release <nodes@cosmoslabs.kr>" [<trust label>]
 ```
 
 - `<signature date and time>` is when the signature was created, displayed using your local date/time settings; it varies by release.
