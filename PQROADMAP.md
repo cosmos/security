@@ -6,6 +6,8 @@ This document lays out in detail how we plan to get Cosmos chains onto post-quan
 
 As background context, this year we shipped ML-DSA-65 support in CometBFT and the Cosmos SDK, along with validator consensus key rotation. What's still needed is for user accounts to migrate easily without moving all tokens and redelegating, an ecosystem wallet that supports the new key type for users, changes to IBC so that interop keeps working while validators rotate, and thorough testing / performance optimization of everything (given larger signature sizes of ML-DSA-65 keys).
 
+The mechanisms behind this migration also give chains cryptographic agility. Account re-keying and validator key rotation are not specific to ML-DSA-65: once they are in place, a chain that enables another key type in the future can move to it the same way, with user accounts keeping their addresses and validators keeping their operator addresses and delegations.
+
 Due to disclosures and advisories made by top AI and software companies, we are designing for the whole ecosystem to migrate consensus and user accounts by the end of H1 2027. Cosmos Labs will coordinate most of its efforts around the Cosmos Hub and the chains connected to it through IBC.
 
 ### Timeline
@@ -38,6 +40,7 @@ These dates are targets. Q1 depends on what we find in testing, and Q2 depends o
 - The HD path for ML-DSA-65 keys, which will change as part of the Ledger work.
 - Whether your chain can upgrade in Q2, and what would stop it.
 - The importance of MPC to your key management operation
+- Which other signature schemes you expect to need over time
 
 **To be decided (see [Cosmos Hub Migration Deep Dive](#q2-2027--cosmos-hub-migration-deep-dive)):**
 
@@ -94,7 +97,7 @@ Our second option would be to keep this requirement going forward. That would me
 
 We don’t like this option as the implementation of it is extremely complicated. There is no modular account lookup in the SDK. Many modules use the account address in the key portion of their module-specific key-value storage layer, and a migration message changing ownership of resources between two separate accounts would need to be built into every module, including those outside the SDK, in order to work. For this reason, we don’t think a backend state migration is a good approach.
 
-The final option is to implement account re-keying. This already exists in some other blockchains and has an open ADR in the SDK from many years ago. The idea is to create a lookup that can be used when determining which keys are allowed to sign for an account address. This implies that the address of the signer is not always equal to the hash of the keypair which is doing the signing. The on-chain implementation of this is much simpler in comparison to the above option. It mainly exists as a permissions check in the AnteHandler for the x/auth module and a storage method for associating account addresses with the public key that is allowed to sign for them.
+The final option is to implement account re-keying. This already exists in some other blockchains and has an open ADR in the SDK from many years ago. The idea is to create a lookup that can be used when determining which keys are allowed to sign for an account address. This implies that the address of the signer is not always equal to the hash of the keypair which is doing the signing. The on-chain implementation of this is much simpler in comparison to the above option. It mainly exists as a permissions check in the AnteHandler for the x/auth module and a storage method for associating account addresses with the public key that is allowed to sign for them. This mechanism is not specific to ML-DSA-65. Because the address no longer depends on the key, an account can later be re-keyed to another key type the chain supports, without changing its address or moving funds.
 
 However, this will likely require a lot of changes across the application space. Apps will now need to make a query for the proper account address of a key instead of being able to deterministically construct the proper address locally. We think this is the best tradeoff considering the risk of providing no migration primitive or the complexity of moving module state. This also closes the loop on the validator rotation feature by allowing validators to rotate their operator accounts, which are just regular user accounts associated with their identity and staking rewards.
 
