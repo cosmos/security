@@ -2,7 +2,7 @@
 
 Use the public key below to verify detached signatures accompanying Gaia releases.
 
-- **Signing identity:** Cosmos-Release <nodes@cosmoslabs.io>
+- **Signing identities:** Cosmos-Release <nodes@cosmoslabs.io>, Cosmos-Release <nodes@cosmoslabs.kr>
 - **Public key:** [cosmos-release.asc](keys/cosmos-release.asc)
 - **Fingerprint:** `E625 9F16 9C7B 913D BB75 DE02 5395 305D 29B8 8B32`
 
@@ -33,10 +33,12 @@ Successful verification includes output similar to the following, with the signa
 ```text
 gpg: Signature made <signature date and time>
 gpg:                using EDDSA key E6259F169C7B913DBB75DE025395305D29B88B32
-gpg: Good signature from "Cosmos-Release <nodes@cosmoslabs.io>" [<trust label>]
+gpg: Good signature from "Cosmos-Release <nodes@cosmoslabs.io>" [ultimate]
+gpg:                 aka "Cosmos-Release <nodes@cosmoslabs.kr>" [ultimate]
 ```
 
 - `<signature date and time>` is when the signature was created, displayed using your local date/time settings; it varies by release.
+- Users who imported the key before the `nodes@cosmoslabs.kr` identity was added will not see the `aka` line; this does not affect verification. Identity is established by the fingerprint, not the email address.
 - The fingerprint after `using EDDSA key` must match the full fingerprint above (ignoring spaces).
 - `<trust label>` depends on GPG's local trust settings and may be `unknown`, `full`, or `ultimate`. It does not need to be `ultimate` for signature verification to succeed.
 
